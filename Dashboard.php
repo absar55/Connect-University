@@ -1,0 +1,136 @@
+<?php
+
+
+$host = "localhost";
+$dbusername = "root";
+$dbpassword = "";
+$dbname = "universities_api";
+// Create connection
+$conn = new mysqli ($host, $dbusername, $dbpassword, $dbname);
+    if (mysqli_connect_error())
+    {
+      die('Connect Error ('. mysqli_connect_errno() .') '
+     . mysqli_connect_error());
+    }
+    else
+    {
+
+
+
+
+?>
+
+
+<!DOCTYPE html>
+
+<head>
+	<title>Reads the XML data using JavaScript</title>
+
+	<!-- CSS -->
+	<style>
+		table {
+			border-collapse: collapse;
+			width: 100%;
+		}
+
+		th,
+		td {
+			text-align: left;
+			padding: 8px;
+		}
+
+		tr:nth-child(even) {
+			background-color: #7ce2af
+		}
+
+		th {
+			background-color: #7c0f65;
+			color: white;
+		}
+
+		.button {
+			position: relative;
+			text-align: center;
+			padding: 20px;
+			border: 4px solid rgb(55, 12, 211);
+			background: rgba(20, 192, 4, 0.5);
+			color: rgb(230, 36, 78);
+			outline: none;
+			border-radius: 30px;
+			font-size: 30px;
+			width: 500px;
+
+		}
+
+		.button:hover {
+			color: black;
+			background: white;
+		}
+	</style>
+
+	<!--JavaScript-->
+	<script>
+		function loadXMLDoc() {
+			var xmlhttp = new XMLHttpRequest();
+			xmlhttp.onreadystatechange = function () {
+
+				// Request finished and response
+				// is ready and Status is "OK"
+				if (this.readyState == 4 && this.status == 200) {
+					empDetails(this);
+				}
+			};
+
+			// employee.xml is the external xml file
+			xmlhttp.open("GET", "catalogue-v1.xml", true);
+			xmlhttp.send();
+		}
+
+		function empDetails(xml) {
+			var i;
+			var xmlDoc = xml.responseXML;
+			var table =
+				`<tr><th>ewp:admin-email</th>
+					<th>ewp:admin-provider</th>
+				</tr>`;
+			var x = xmlDoc.getElementsByTagName("host");
+
+			// Start to fetch the data by using TagName
+			for (i = 0; i < x.length; i++) {
+				table += "<tr><td>" +
+					x[i].getElementsByTagName("ewp:admin-email")[0]
+					.childNodes[0].nodeValue + "</td><td>" +
+						
+					
+
+						
+					x[i].getElementsByTagName("ewp:admin-provider")[0]
+					.childNodes[0].nodeValue + "</td></tr>";
+			}
+
+			// Print the xml data in table form
+			document.getElementById("id").innerHTML = table;
+		}
+	</script>
+</head>
+
+<body>
+	<center>
+		<button type="button" class="button"
+			onclick="loadXMLDoc()">
+			Get Data
+		</button>
+	</center>
+	
+	<br><br>
+	<table id="id"></table>
+</body>
+
+</html>
+
+<?php
+
+
+}
+
+?>
