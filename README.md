@@ -62,18 +62,6 @@ With an intuitive UI, lightning-fast backend, and secure data handling, **Connec
 
 ---
 
-## 📂 Project Structure
-
-connect-university/
-│
-├── assets/              # CSS, JS, Images
-├── config/              # Database & App Config
-├── includes/            # Reusable Components
-├── modules/             # Assignment, Classes, Discussions
-├── templates/           # HTML Templates
-├── uploads/             # User Uploads
-├── index.php            # Entry Point
-└── README.md            # This File
 
 
 
@@ -130,3 +118,17 @@ Submit a Pull Request
 MIT License © 2025 — Connect University
 
 <p align="center"> Made with ❤️ and ☕ in Core PHP </p> ```
+
+## 📂 Project Structure
+
+```plaintext
+connect-university/
+│
+├── assets/              # CSS, JS, Images
+├── config/              # Database & App Config
+├── includes/            # Reusable Components
+├── modules/             # Assignment, Classes, Discussions
+├── templates/           # HTML Templates
+├── uploads/             # User Uploads
+├── index.php            # Entry Point
+└── README.md            # This File
