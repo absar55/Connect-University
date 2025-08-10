@@ -64,7 +64,6 @@ With an intuitive UI, lightning-fast backend, and secure data handling, **Connec
 
 ## 📂 Project Structure
 
-```plaintext
 connect-university/
 │
 ├── assets/              # CSS, JS, Images
